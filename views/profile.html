@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - EventHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>EventHub</h1>
+            </div>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/events" class="nav-link">Events</a>
+                <a href="/profile" class="nav-link active">Profile</a>
+                <a href="#" id="adminLink" class="nav-link" style="display: none;">Admin</a>
+                <a href="#" id="logoutBtn" class="nav-link">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="profile-container">
+        <div class="container">
+            <div class="profile-header">
+                <h2>My Profile</h2>
+                <p>Manage your account information and preferences</p>
+            </div>
+
+            <div class="profile-tabs">
+                <button class="tab-btn active" data-tab="info">Personal Info</button>
+                <button class="tab-btn" data-tab="registrations">My Registrations</button>
+                <button class="tab-btn" data-tab="feedback">My Feedback</button>
+                <button class="tab-btn" data-tab="security">Security</button>
+            </div>
+
+            <!-- Personal Info Tab -->
+            <div id="info-tab" class="tab-content active">
+                <div class="profile-form-container">
+                    <form id="profileForm" class="profile-form">
+                        <div class="form-section">
+                            <h3>Basic Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="email" required readonly>
+                                    <small class="form-hint">Email cannot be changed</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="username">Username *</label>
+                                    <input type="text" id="username" name="username" required readonly>
+                                    <small class="form-hint">Username cannot be changed</small>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="department">Department</label>
+                                <input type="text" id="department" name="department" placeholder="Enter your department">
+                            </div>
+                            
+                            <div class="form-group" id="studentIdGroup" style="display: none;">
+                                <label for="studentId">Student ID</label>
+                                <input type="text" id="studentId" name="studentId" readonly>
+                            </div>
+                            
+                            <div class="form-group" id="yearGroup" style="display: none;">
+                                <label for="yearOfStudy">Year of Study</label>
+                                <select id="yearOfStudy" name="yearOfStudy">
+                                    <option value="">Select Year</option>
+                                    <option value="1">1st Year</option>
+                                    <option value="2">2nd Year</option>
+                                    <option value="3">3rd Year</option>
+                                    <option value="4">4th Year</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <span class="btn-text">Update Profile</span>
+                                <span class="btn-loader" style="display: none;">Updating...</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- My Registrations Tab -->
+            <div id="registrations-tab" class="tab-content">
+                <div class="section-header">
+                    <h3>My Event Registrations</h3>
+                    <div class="registration-filters">
+                        <select id="registrationStatusFilter">
+                            <option value="">All Registrations</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="registrations-list" id="registrationsList">
+                    <div class="loading">Loading registrations...</div>
+                </div>
+            </div>
+
+            <!-- My Feedback Tab -->
+            <div id="feedback-tab" class="tab-content">
+                <div class="section-header">
+                    <h3>My Event Feedback</h3>
+                </div>
+                <div class="feedback-list" id="feedbackList">
+                    <div class="loading">Loading feedback...</div>
+                </div>
+            </div>
+
+            <!-- Security Tab -->
+            <div id="security-tab" class="tab-content">
+                <div class="security-form-container">
+                    <form id="changePasswordForm" class="security-form">
+                        <div class="form-section">
+                            <h3>Change Password</h3>
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password *</label>
+                                <input type="password" id="currentPassword" name="currentPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">New Password *</label>
+                                <input type="password" id="newPassword" name="newPassword" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm New Password *</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <span class="btn-text">Change Password</span>
+                                <span class="btn-loader" style="display: none;">Changing...</span>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="account-info">
+                        <h3>Account Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <strong>Account Type:</strong> <span id="accountType"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Member Since:</strong> <span id="memberSince"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Total Registrations:</strong> <span id="totalRegistrations"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Events Attended:</strong> <span id="eventsAttended"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/profile.js"></script>
+</body>
+</html>

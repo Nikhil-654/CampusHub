@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - EventHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>EventHub</h1>
+            </div>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/events" class="nav-link active">Events</a>
+                <a href="/profile" class="nav-link">Profile</a>
+                <a href="#" id="adminLink" class="nav-link" style="display: none;">Admin</a>
+                <a href="#" id="logoutBtn" class="nav-link">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="events-container">
+        <div class="container">
+            <div class="events-header">
+                <h2>All Events</h2>
+                <p>Discover and register for exciting college events</p>
+            </div>
+
+            <div class="events-filters">
+                <div class="filter-group">
+                    <label for="categoryFilter">Category:</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="statusFilter">Status:</label>
+                    <select id="statusFilter">
+                        <option value="">All Events</option>
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="searchInput">Search:</label>
+                    <input type="text" id="searchInput" placeholder="Search events...">
+                </div>
+                <div class="filter-group">
+                    <button id="applyFilters" class="btn btn-primary">Apply Filters</button>
+                    <button id="clearFilters" class="btn btn-secondary">Clear</button>
+                </div>
+            </div>
+
+            <div class="events-grid" id="eventsGrid">
+                <div class="loading">Loading events...</div>
+            </div>
+
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be inserted here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Event Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalEventName">Event Name</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="event-details">
+                    <div class="event-info">
+                        <div class="info-item">
+                            <strong>Date:</strong> <span id="modalEventDate"></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Time:</strong> <span id="modalEventTime"></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Venue:</strong> <span id="modalEventVenue"></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Category:</strong> <span id="modalEventCategory"></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Organizer:</strong> <span id="modalEventOrganizer"></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Registration Fee:</strong> <span id="modalEventFee"></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Participants:</strong> <span id="modalEventParticipants"></span>
+                        </div>
+                    </div>
+                    <div class="event-description">
+                        <h4>Description</h4>
+                        <p id="modalEventDescription"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="registerBtn" class="btn btn-primary">Register for Event</button>
+                <button id="cancelRegistrationBtn" class="btn btn-danger" style="display: none;">Cancel Registration</button>
+                <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/events.js"></script>
+</body>
+</html>

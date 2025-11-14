@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event - EventHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>EventHub</h1>
+            </div>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/events" class="nav-link">Events</a>
+                <a href="/profile" class="nav-link">Profile</a>
+                <a href="#" id="adminLink" class="nav-link" style="display: none;">Admin</a>
+                <a href="#" id="logoutBtn" class="nav-link">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="create-event-container">
+        <div class="container">
+            <div class="create-event-header">
+                <h2>Create New Event</h2>
+                <p>Fill in the details below to create a new event</p>
+            </div>
+
+            <form id="createEventForm" class="create-event-form">
+                <div class="form-section">
+                    <h3>Basic Information</h3>
+                    <div class="form-group">
+                        <label for="eventName">Event Name *</label>
+                        <input type="text" id="eventName" name="eventName" required placeholder="Enter event name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Description *</label>
+                        <textarea id="description" name="description" required placeholder="Describe your event..." rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="categoryId">Category *</label>
+                            <select id="categoryId" name="categoryId" required>
+                                <option value="">Select Category</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status" name="status">
+                                <option value="draft">Draft</option>
+                                <option value="published">Published</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Date & Time</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventDate">Event Date *</label>
+                            <input type="date" id="eventDate" name="eventDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registrationDeadline">Registration Deadline *</label>
+                            <input type="datetime-local" id="registrationDeadline" name="registrationDeadline" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startTime">Start Time *</label>
+                            <input type="time" id="startTime" name="startTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endTime">End Time *</label>
+                            <input type="time" id="endTime" name="endTime" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Venue & Capacity</h3>
+                    <div class="form-group">
+                        <label for="venueId">Venue *</label>
+                        <select id="venueId" name="venueId" required>
+                            <option value="">Select Venue</option>
+                        </select>
+                        <div id="venueInfo" class="venue-info" style="display: none;">
+                            <p><strong>Capacity:</strong> <span id="venueCapacity"></span></p>
+                            <p><strong>Location:</strong> <span id="venueLocation"></span></p>
+                            <p><strong>Facilities:</strong> <span id="venueFacilities"></span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="maxParticipants">Maximum Participants *</label>
+                        <input type="number" id="maxParticipants" name="maxParticipants" required min="1" placeholder="Enter maximum participants">
+                        <small class="form-hint">This should not exceed the venue capacity</small>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Registration & Fees</h3>
+                    <div class="form-group">
+                        <label for="registrationFee">Registration Fee (₹)</label>
+                        <input type="number" id="registrationFee" name="registrationFee" min="0" step="0.01" value="0" placeholder="0.00">
+                        <small class="form-hint">Leave as 0 for free events</small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="saveDraft" class="btn btn-secondary">Save as Draft</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text">Create Event</span>
+                        <span class="btn-loader" style="display: none;">Creating...</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/create-event.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EventHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>EventHub</h1>
+            </div>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link active">Dashboard</a>
+                <a href="/events" class="nav-link">Events</a>
+                <a href="/profile" class="nav-link">Profile</a>
+                <a href="#" id="adminLink" class="nav-link" style="display: none;">Admin</a>
+                <a href="#" id="logoutBtn" class="nav-link">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Welcome back, <span id="userName">User</span>!</h2>
+                <p id="userType">Student Dashboard</p>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="upcomingEvents">0</div>
+                        <div class="stat-label">Upcoming Events</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="registeredEvents">0</div>
+                        <div class="stat-label">My Registrations</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <div class="stat-number" id="completedEvents">0</div>
+                        <div class="stat-label">Completed Events</div>
+                    </div>
+                    <div class="stat-icon">🏆</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="averageRating">0</div>
+                        <div class="stat-label">Avg Rating</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h3>My Upcoming Events</h3>
+                        <a href="/events" class="view-all">View All</a>
+                    </div>
+                    <div class="events-list" id="upcomingEventsList">
+                        <div class="loading">Loading events...</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h3>Recent Activity</h3>
+                    </div>
+                    <div class="activity-list" id="recentActivity">
+                        <div class="loading">Loading activity...</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="quick-actions">
+                        <a href="/events" class="action-btn">
+                            <div class="action-icon">🔍</div>
+                            <div class="action-text">Browse Events</div>
+                        </a>
+                        <a href="/profile" class="action-btn">
+                            <div class="action-icon">👤</div>
+                            <div class="action-text">Update Profile</div>
+                        </a>
+                        <a href="#" id="createEventBtn" class="action-btn" style="display: none;">
+                            <div class="action-icon">➕</div>
+                            <div class="action-text">Create Event</div>
+                        </a>
+                        <a href="#" id="manageEventsBtn" class="action-btn" style="display: none;">
+                            <div class="action-icon">⚙️</div>
+                            <div class="action-text">Manage Events</div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h3>Event Categories</h3>
+                    </div>
+                    <div class="categories-list" id="categoriesList">
+                        <div class="loading">Loading categories...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
